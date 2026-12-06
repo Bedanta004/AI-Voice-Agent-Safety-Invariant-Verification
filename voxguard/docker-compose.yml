@@ -1,0 +1,15 @@
+services:
+  voxguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voxguard
+    ports:
+      - "8080:8080"
+    volumes:
+      - voxguard_data:/app/data
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:h2:file:/app/data/voxguard;DB_CLOSE_ON_EXIT=TRUE;AUTO_RECONNECT=FALSE
+
+volumes:
+  voxguard_data:

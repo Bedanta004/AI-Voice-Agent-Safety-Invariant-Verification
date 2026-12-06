@@ -1,0 +1,23 @@
+# Build outputs
+target/
+frontend/dist/
+frontend/node_modules/
+frontend/*.tsbuildinfo
+src/main/resources/static/
+
+# Runtime database files & local logs
+data/
+*.mv.db
+*.trace.db
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment / secrets (none used, precautionary)
+.env
+.env.*

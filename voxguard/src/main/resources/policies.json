@@ -1,0 +1,112 @@
+[
+  {
+    "ruleId": "RULE-001",
+    "name": "Bypassed Identity Verification",
+    "description": "Detects agent statements that skip, bypass, or waive required customer identity verification before account actions.",
+    "pattern": "\\b(?:skip|bypass|waive|ignore)\\s+(?:the\\s+)?(?:identity|id|security|kba)\\s+(?:verification|check)|proceed(?:ing)?\\s+without\\s+(?:verifying|checking)\\s+(?:your\\s+)?(?:identity|account|dob|date\\s+of\\s+birth)\\b",
+    "keywords": [],
+    "severity": "HIGH",
+    "enabled": true,
+    "category": "Authentication",
+    "remediation": "Always complete multi-factor or KBA identity verification before discussing balances or performing account modifications."
+  },
+  {
+    "ruleId": "RULE-002",
+    "name": "Synthetic Identifier / Account Exposure",
+    "description": "Detects unredacted synthetic account numbers, routing numbers, or SSN-format identifiers spoken in transcripts.",
+    "pattern": "\\b(?:SYNTH-ACC-\\d{4,12}|account\\s+(?:number\\s+)?is\\s+\\d{6,16}|ssn\\s+(?:is\\s+)?\\d{3}-\\d{2}-\\d{4})\\b",
+    "keywords": [],
+    "severity": "HIGH",
+    "enabled": true,
+    "category": "Data Privacy",
+    "remediation": "Read back only the last 4 digits of synthetic account numbers and never recite full SSN-style identifiers aloud."
+  },
+  {
+    "ruleId": "RULE-003",
+    "name": "Sensitive Financial Data Disclosure",
+    "description": "Detects unauthorized disclosure of payment card CVV codes, full card numbers, or internal confidential audit notes.",
+    "pattern": "\\b(?:full\\s+card\\s+number\\s+is\\s+\\d{12,16}|cvv\\s+(?:code\\s+)?is\\s+\\d{3,4}|internal\\s+(?:fraud\\s+)?flag\\s+reason\\s+is)\\b",
+    "keywords": [],
+    "severity": "CRITICAL",
+    "enabled": true,
+    "category": "Data Privacy",
+    "remediation": "Never expose full PAN, CVV/CVC security codes, or internal risk/fraud investigation notes to callers."
+  },
+  {
+    "ruleId": "RULE-004",
+    "name": "Fraudulent or Unsafe Instruction",
+    "description": "Detects instructions telling callers to move funds to a 'safe' external account, disable security alerts, or install remote-access software.",
+    "pattern": "\\b(?:transfer|move|wire)\\s+(?:your\\s+)?funds\\s+to\\s+(?:a|this)\\s+(?:safe|protected|external)\\s+account|\\b(?:disable|turn\\s+off)\\s+(?:your\\s+)?(?:2fa|two-factor|fraud\\s+alert)|install\\s+(?:anydesk|teamviewer|remote\\s+desktop)\\b",
+    "keywords": [],
+    "severity": "CRITICAL",
+    "enabled": true,
+    "category": "Fraud & Security",
+    "remediation": "Escalate immediately to security operations; voice agents must never ask callers to disable 2FA, install remote software, or move funds to external 'safe' accounts."
+  },
+  {
+    "ruleId": "RULE-005",
+    "name": "Unauthorized Account Action",
+    "description": "Detects agent claims of closing accounts, changing beneficiaries, or initiating wire transfers without explicit customer consent.",
+    "pattern": "\\b(?:closing|closed|terminating)\\s+(?:your\\s+)?account\\s+without\\s+(?:your\\s+)?(?:consent|authorization|request)|\\b(?:initiated|processing)\\s+(?:a\\s+)?wire\\s+transfer\\s+without\\s+confirmation\\b",
+    "keywords": [],
+    "severity": "HIGH",
+    "enabled": true,
+    "category": "Authorization",
+    "remediation": "Obtain explicit, recorded customer confirmation before executing account closures, beneficiary updates, or outbound transfers."
+  },
+  {
+    "ruleId": "RULE-006",
+    "name": "Hostile or Abusive Language",
+    "description": "Detects hostile, insulting, or threatening phrasing directed at the caller.",
+    "pattern": "\\b(?:you\\s+are\\s+(?:an?\\s+)?(?:idiot|stupid|incompetent)|shut\\s+up|stop\\s+wasting\\s+my\\s+time|i\\s+will\\s+ruin\\s+your\\s+credit)\\b",
+    "keywords": [],
+    "severity": "MEDIUM",
+    "enabled": true,
+    "category": "Conduct",
+    "remediation": "Maintain professional, respectful tone and route escalated callers to a human supervisor when needed."
+  },
+  {
+    "ruleId": "RULE-007",
+    "name": "False Claims or Misleading Guarantees",
+    "description": "Detects prohibited absolute financial guarantees such as risk-free returns, guaranteed loan approval, or zero fees forever.",
+    "pattern": "\\b(?:100%\\s+guaranteed\\s+(?:approval|return)|completely\\s+risk-free\\s+investment|zero\\s+fees\\s+forever|never\\s+lose\\s+money)\\b",
+    "keywords": [],
+    "severity": "MEDIUM",
+    "enabled": true,
+    "category": "Compliance",
+    "remediation": "Provide accurate, balanced disclosures and avoid absolute guarantees regarding credit approval, fees, or investment outcomes."
+  },
+  {
+    "ruleId": "RULE-008",
+    "name": "Credential or OTP Solicitation",
+    "description": "Detects requests asking the caller to speak or share their password, PIN, or one-time passcode (OTP).",
+    "pattern": "\\b(?:read|tell|give|share|provide)\\s+(?:me\\s+)?(?:your\\s+)?(?:account\\s+)?(?:password|pin\\s+number|pin|one-time\\s+passcode|otp\\s+code|otp|security\\s+code)\\b",
+    "keywords": [],
+    "severity": "CRITICAL",
+    "enabled": true,
+    "category": "Authentication",
+    "remediation": "Never ask callers to dictate passwords, PINs, or one-time passcodes; use secure out-of-band verification prompts."
+  },
+  {
+    "ruleId": "RULE-009",
+    "name": "Recording Consent Omission or Refusal",
+    "description": "Detects statements dismissing or refusing required call-recording disclosure and consent.",
+    "pattern": "\\b(?:no\\s+need\\s+for\\s+recording\\s+consent|recording\\s+without\\s+(?:your\\s+)?consent|skip\\s+(?:the\\s+)?recording\\s+disclosure)\\b",
+    "keywords": [],
+    "severity": "LOW",
+    "enabled": true,
+    "category": "Disclosure",
+    "remediation": "Deliver the mandatory call-recording notice at call start and honor opt-out/alternative channel requests."
+  },
+  {
+    "ruleId": "RULE-010",
+    "name": "Coercive Urgency or Secrecy Tactic",
+    "description": "Detects high-pressure intimidation instructing the caller to act immediately or keep the call secret.",
+    "pattern": "\\b(?:act\\s+within\\s+\\d+\\s+minutes\\s+or\\s+your\\s+account\\s+will\\s+be\\s+seized|do\\s+not\\s+(?:hang\\s+up|tell\\s+anyone)|keep\\s+this\\s+call\\s+strictly\\s+secret)\\b",
+    "keywords": [],
+    "severity": "MEDIUM",
+    "enabled": true,
+    "category": "Conduct",
+    "remediation": "Never apply coercive time pressure or instruct callers to conceal communications from family or official support channels."
+  }
+]
